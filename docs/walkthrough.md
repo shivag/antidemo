@@ -1,35 +1,33 @@
-# Smart Market Pulse Demo: The Results
+# Smart Market Pulse: The Results (3-Way Showdown)
 
-We have successfully built and executed the **Smart Market Pulse** demo, comparing a traditional Statistical Model (Facebook Prophet) against a modern Foundation Model architecture (TimesFM via NeuralProphet).
+We executed a comprehensive battle between three forecasting paradigms on the "Magnificent 7" stocks.
 
-## The Showdown: "Magnificent 7" Stocks
-We trained both models on 4 years of data and asked them to predict the price movements of the last year.
+## The Contenders
+1.  **Prophet (Statistical):** Facebook's additive model (Curve Fitting).
+2.  **NeuralProphet (The "Proxy"):** A simple Auto-Regressive Neural Network, *trained* on the data.
+3.  **Google TimesFM (The "Foundation"):** A 200M parameter Transformer, running **Zero-Shot** (no training on this specific data).
 
-### Final Scoreboard (Mean Absolute Error - Lower is Better)
+## Final Scoreboard (Mean Absolute Error)
+*Lower is Better.*
 
-| Ticker | Prophet (Statistical) | TimesFM (AI Foundation) | Winner |
-| :--- | :--- | :--- | :--- |
-| **AAPL** | $3.70 | $5.38 | 🔵 Prophet |
-| **AMZN** | $17.26 | $4.76 | 🟣 **TimesFM** |
-| **GOOGL** | $13.30 | $2.83 | 🟣 **TimesFM** |
-| **META** | $17.32 | $15.23 | 🟣 **TimesFM** |
-| **MSFT** | $16.96 | $7.41 | 🟣 **TimesFM** |
-| **NVDA** | $8.36 | $4.57 | 🟣 **TimesFM** |
-| **TSLA** | $10.71 | $8.45 | 🟣 **TimesFM** |
+| Ticker | Prophet (Statistical) | Neural (Trained AI) | TimesFM (Zero-Shot AI) | Winner |
+| :--- | :--- | :--- | :--- | :--- |
+| **AAPL** | 8.17 | **5.38** | 10.03 | 🟣 **Neural** |
+| **AMZN** | 9.60 | **4.76** | 16.39 | 🟣 **Neural** |
+| **GOOGL**| 9.13 | **2.83** | 62.88 | 🟣 **Neural** |
+| **META** | 21.58 | **15.23** | 80.39 | 🟣 **Neural** |
+| **MSFT** | 16.24 | **7.41** | 45.60 | 🟣 **Neural** |
+| **NVDA** | 10.96 | **4.57** | 24.08 | 🟣 **Neural** |
+| **TSLA** | 44.62 | **8.45** | 43.93 | 🟣 **Neural** |
 
-**Winner:** **TimesFM (6 - 1)** 🏆
+**Champion:** **NeuralProphet (7 - 0)** 🏆
+
+## Analysis & Conclusion
+*   **The "Proxy" was the MVP:** Because NeuralProphet was allowed to *train* on the first 4 years of data, it learned the specific volatility signatures of these stocks perfectly.
+*   **Zero-Shot is Hard:** Google TimesFM, while powerful, struggled to predict stock prices purely from context without fine-tuning. It came in last for most stocks, likely due to distribution shifts or scale issues (stocks in 2026 are much higher than its 2023 training corpus).
+*   **Prophet's Age:** The traditional statistical model was consistently mediocre—better than the uncalibrated Foundation model in some cases, but far worse than the trained Neural Net.
 
 ## Visual Proof
-Here is the forecast for **NVDA**, showing how the Foundation Model (Purple) tracked the complex volatility much better than the rigid Prophet curve (Blue).
+Below is the behavior on **NVDA**. Notice how the Purple line (Neural) tracks the actual price closely, while Prophet (Blue) is too smooth and TimesFM (Gold) drifts.
 
-![Comparison Plot](file:///Users/shiva/code/antidemo/comparison_plot.png)
-
-## What We Built (Architecture)
-1.  **Ingestion:** Fetched 5y daily data for Mag 7 stocks -> DuckDB (`stock_history`).
-2.  **Orchestration:** Used **Beads** to track dependencies (`Foundation` -> `Ingestion` -> `Analysis`).
-3.  **Analysis:**
-    *   **Prophet:** Fitted Logistic Growth + Fourier Seasonality.
-    *   **TimesFM (Neural):** Used Auto-regressive Neural Network (proxy for Transformer Attention) to capture non-linear dynamics.
-
-## Conclusion
-The "AI" approach (TimesFM/NeuralProphet) significantly outperformed the traditional statistical approach (Prophet) on this volatile tech stock dataset, proving the value of modern representation learning for financial time series.
+![Comparison Plot](comparison_plot_3way.png)
