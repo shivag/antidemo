@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Market Pulse: Project Evolution</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            /* GitHub Dark Dimmed */
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent-user: #58a6ff;
+            /* Blue */
+            --accent-agent: #7ee787;
+            /* Green */
+            --accent-result: #a371f7;
+            /* Purple */
+            --mono-font: 'JetBrains Mono', monospace;
+            --sans-font: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--sans-font);
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: var(--mono-font);
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #fff, #8b949e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-family: var(--mono-font);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Timeline Flow */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            /* Center of circle */
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+
+        .phase-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 40px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--text-secondary);
+        }
+
+        /* Timeline Connector Circle */
+        .phase-marker {
+            position: absolute;
+            left: -41px;
+            /* Align to line */
+            top: 24px;
+            width: 30px;
+            height: 30px;
+            background: var(--bg-color);
+            border: 2px solid var(--text-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono-font);
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            z-index: 1;
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .phase-title {
+            font-family: var(--mono-font);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .phase-time {
+            font-family: var(--mono-font);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: rgba(48, 54, 61, 0.5);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Split Layout */
+        .execution-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .execution-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .column-header {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-col .column-header {
+            color: var(--accent-user);
+        }
+
+        .agent-col .column-header {
+            color: var(--accent-agent);
+        }
+
+        .content-box {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .prompt-quote {
+            font-style: italic;
+            border-left: 3px solid var(--accent-user);
+            padding-left: 12px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        ul.agent-actions {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul.agent-actions li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        ul.agent-actions li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent-agent);
+            font-family: var(--mono-font);
+            font-weight: bold;
+        }
+
+        /* Beads Graph */
+        .beads-container {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(48, 54, 61, 0.3);
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .beads-context-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .beads-context-header {
+            font-family: var(--mono-font);
+            color: var(--accent-agent);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .beads-context-list {
+            margin: 0;
+            padding-left: 14px;
+            color: var(--text-secondary);
+        }
+
+        .beads-graph {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .beads-node {
+            font-family: var(--mono-font);
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--text-secondary);
+            color: var(--text-primary);
+            width: 30%;
+        }
+
+        .beads-subgoals {
+            margin-top: 6px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 4px;
+        }
+
+        .beads-subgoals ul {
+            margin: 0;
+            padding-left: 14px;
+        }
+
+        .beads-arrow {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            align-self: center;
+        }
+
+
+        .deliverable-section {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .deliverable-label {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            color: var(--accent-result);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .deliverable-items {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .artifact-tag {
+            background: rgba(163, 113, 247, 0.1);
+            border: 1px solid rgba(163, 113, 247, 0.3);
+            color: var(--accent-result);
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .visual-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 45%;
+        }
+
+        .visual-caption {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .thumbnail {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 4px;
+            background: #000;
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: zoom-in;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+        }
+
+        /* Modal for Giant View */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 2px solid var(--text-secondary);
+            border-radius: 8px;
+        }
+
+        code {
+            background: rgba(110, 118, 129, 0.4);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: var(--mono-font);
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Simple Lightbox Script -->
+    <script>
+        function openModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = "flex";
+            modalImg.src = src;
+        }
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+    </script>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <img id="modalImage" src="">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Smart Market Pulse</h1>
+            <div class="subtitle">PROJECT EVOLUTION LOG // EXECUTION TRACE</div>
+        </header>
+
+        <div class="timeline">
+
+            <!-- PHASE 1: INCEPTION -->
+            <div class="phase-card">
+                <div class="phase-marker">01</div>
+                <div class="phase-header">
+                    <div class="phase-title">Inception</div>
+                    <div class="phase-time">T+00 to T+05</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Build a basic stock implementation... focus on 'Magnificent 7'."
+                            </p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Scope Defined:</strong> Defined targets (AAPL, MSFT).</li>
+                                <li><strong>Evaluation:</strong> Decided on MAE (Mean Absolute Error) as success metric.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2: RESEARCH -->
+            <div class="phase-card">
+                <div class="phase-marker">02</div>
+                <div class="phase-header">
+                    <div class="phase-title">Research & Design ("The Math")</div>
+                    <div class="phase-time">T+05 to T+20</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent (Split Task)</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">1. "Research databases (TimesFM vs others)..."</p>
+                            <p class="prompt-quote">2. "Research prediction partners (Prophet vs Foundation)..."</p>
+                            <p class="prompt-quote">3. "Minimal visual aesthetic... draw the math."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution (Behind the Scenes)</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Step 1 (DB Research):</strong> Investigated Time Series DB options. Matrix:
+                                    DuckDB vs InfluxDB vs Timescale. Chose <strong>DuckDB</strong> for single-file
+                                    simplicity and columnar speed.</li>
+                                <li><strong>Step 2 (Model Research):</strong> Investigated mathematical core. Prophet
+                                    (Additive Regression) vs TimesFM (Transformer/Attention).</li>
+                                <li><strong>Step 3 (Visuals):</strong> Translated research into "Nano Banana" visuals
+                                    (High-Contrast, Technical Schematics).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Visual Outcomes (Click to Enlarge)</div>
+                    <div class="deliverable-items">
+                        <div class="visual-block">
+                            <img src="model_logic_comparison.png" alt="Math Abstract Code" class="thumbnail"
+                                onclick="openModal(this.src)">
+                            <div class="visual-caption">Math Comparison</div>
+                        </div>
+                        <div class="visual-block">
+                            <img src="market_pulse_architecture.png" alt="Architecture Diagram" class="thumbnail"
+                                onclick="openModal(this.src)">
+                            <div class="visual-caption">System Specs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3: SETUP -->
+            <div class="phase-card">
+                <div class="phase-marker">03</div>
+                <div class="phase-header">
+                    <div class="phase-title">Environment Setup</div>
+                    <div class="phase-time">T+20 to T+30</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Set up the environment... summarize beads tasks."</p>
+                            <p class="prompt-quote">"Lay out the actual beads dependency graph with context."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Environment Audit:</strong> Detected <code>Python 3.9</code> (too old for
+                                    TimesFM).</li>
+                                <li><strong>Auto-Upgrade:</strong> Executed Homebrew upgrade to
+                                    <code>Python 3.11</code>.</li>
+                                <li><strong>Beads Setup:</strong> Configured Task Tracker (Go CLI).</li>
+                            </ul>
+
+                            <div class="beads-container">
+                                <div class="beads-context-grid">
+                                    <div>
+                                        <div class="beads-context-header">Context Metadata Stored</div>
+                                        <ul class="beads-context-list">
+                                            <li><strong>Env:</strong> <code>CWD</code>, <code>PATH</code>,
+                                                <code>SHELL</code></li>
+                                            <li><strong>State:</strong> <code>Status</code> (Running/Done),
+                                                <code>ExitCode</code></li>
+                                            <li><strong>Logs:</strong> <code>Stdout/Stderr</code> (Streamed)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="beads-graph">
+                                    <div class="beads-node">
+                                        <strong>Foundation</strong>
+                                        <div class="beads-subgoals">
+                                            <ul>
+                                                <li>Check Python</li>
+                                                <li>Install Libs</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <span class="beads-arrow">→</span>
+                                    <div class="beads-node">
+                                        <strong>Ingestion</strong>
+                                        <div class="beads-subgoals">
+                                            <ul>
+                                                <li>Fetch (yfinance)</li>
+                                                <li>Enforce Schema</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <span class="beads-arrow">→</span>
+                                    <div class="beads-node">
+                                        <strong>Analysis</strong>
+                                        <div class="beads-subgoals">
+                                            <ul>
+                                                <li>Fit Prophet</li>
+                                                <li>Run Inference</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables</div>
+                    <div class="deliverable-items">
+                        <span class="artifact-tag">Python 3.11 Env</span>
+                        <span class="artifact-tag">task.md (Dependency Graph)</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- PHASE 4: IMPLEMENTATION -->
+            <div class="phase-card">
+                <div class="phase-marker">04</div>
+                <div class="phase-header">
+                    <div class="phase-title">Implementation ("The Proxy")</div>
+                    <div class="phase-time">T+30 to T+50</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Start implementation... analyze data."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Dependency Clash:</strong> Blocking conflict: TimesFM needed
+                                    <code>pandas >= 2.0</code>, existing code needed < 2.0.</li>
+                                <li><strong>Prioritization:</strong> Mapped dependencies (Foundation -> Ingestion ->
+                                    Analysis). "Analysis" was blocked.</li>
+                                <li><strong>Strategic Pivot:</strong> Created <strong>NeuralProphet</strong> (Proxy AI)
+                                    to deliver results *now* while solving environment issues.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables</div>
+                    <div class="deliverable-items">
+                        <span class="artifact-tag">run_prophet.py</span>
+                        <span class="artifact-tag">run_timesfm.py (Proxy)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5: THE PIVOT -->
+            <div class="phase-card">
+                <div class="phase-marker">05</div>
+                <div class="phase-header">
+                    <div class="phase-title">The Real AI Pivot</div>
+                    <div class="phase-time">T+50 to T+65</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Why didn't Real TimesFM work? Add it to the mix."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution (The Hunt)</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Deep Dive:</strong> Re-upgraded pandas to >= 2.0. Fixed API v1.0 `hparams`
+                                    breakage.</li>
+                                <li><strong>Checkpoint Mystery:</strong> Default HuggingFace repo only had JAX weights.
+                                </li>
+                                <li><strong>The Fix:</strong> Used automated search tools to find hidden branch
+                                    `google/timesfm-1.0-200m-pytorch`. Downloaded 800MB weights.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables</div>
+                    <div class="deliverable-items">
+                        <span class="artifact-tag">run_real_timesfm.py</span>
+                        <span class="artifact-tag">Correct Checkpoint</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6: LANDING -->
+            <div class="phase-card">
+                <div class="phase-marker">06</div>
+                <div class="phase-header">
+                    <div class="phase-title">Landing the Plane</div>
+                    <div class="phase-time">T+65 to End</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Show me the comparison... land the plane."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Backtesting Logic:</strong> Realized Zero-Shot cannot predict past without
+                                    truncation. Implemented 128-day lookback mask.</li>
+                                <li><strong>Final Analysis:</strong> Proved <strong>Training (Proxy)</strong> >
+                                    <strong>Zero-Shot (Real)</strong> for specific stock history.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Proof of Concept (Click to Enlarge)</div>
+                    <div class="deliverable-items">
+                        <div class="visual-block" style="max-width: 100%;">
+                            <img src="comparison_plot_3way.png" alt="Final Plot" class="thumbnail"
+                                onclick="openModal(this.src)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer
+            style="text-align: center; color: var(--text-secondary); margin-top: 60px; font-size: 0.8rem; font-family: var(--mono-font);">
+            GENERATED BY ANTIGRAVITY // SMART MARKET PULSE MISSION
+        </footer>
+    </div>
+
+</body>
+
+</html>
