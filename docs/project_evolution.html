@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Market Pulse: Project Evolution</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0d1117; /* GitHub Dark Dimmed */
+            --bg-color: #0d1117;
+            /* GitHub Dark Dimmed */
             --card-bg: #161b22;
             --border-color: #30363d;
             --text-primary: #c9d1d9;
             --text-secondary: #8b949e;
-            --accent-user: #58a6ff; /* Blue */
-            --accent-agent: #7ee787; /* Green */
-            --accent-result: #a371f7; /* Purple */
+            --accent-user: #58a6ff;
+            /* Blue */
+            --accent-agent: #7ee787;
+            /* Green */
+            --accent-result: #a371f7;
+            /* Purple */
             --mono-font: 'JetBrains Mono', monospace;
             --sans-font: 'Inter', sans-serif;
         }
@@ -66,7 +73,8 @@
         .timeline::before {
             content: '';
             position: absolute;
-            left: 14px; /* Center of circle */
+            left: 14px;
+            /* Center of circle */
             top: 0;
             bottom: 0;
             width: 2px;
@@ -81,7 +89,7 @@
             padding: 24px;
             margin-bottom: 40px;
             position: relative;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s, border-color 0.2s;
         }
 
@@ -93,7 +101,8 @@
         /* Timeline Connector Circle */
         .phase-marker {
             position: absolute;
-            left: -41px; /* Align to line */
+            left: -41px;
+            /* Align to line */
             top: 24px;
             width: 30px;
             height: 30px;
@@ -159,8 +168,13 @@
             gap: 8px;
         }
 
-        .user-col .column-header { color: var(--accent-user); }
-        .agent-col .column-header { color: var(--accent-agent); }
+        .user-col .column-header {
+            color: var(--accent-user);
+        }
+
+        .agent-col .column-header {
+            color: var(--accent-agent);
+        }
 
         .content-box {
             font-size: 0.95rem;
@@ -201,8 +215,9 @@
             padding-top: 15px;
             border-top: 1px dashed var(--border-color);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 12px;
+            flex-direction: column;
         }
 
         .deliverable-label {
@@ -214,8 +229,9 @@
 
         .deliverable-items {
             display: flex;
-            gap: 8px;
+            gap: 12px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .artifact-tag {
@@ -227,8 +243,23 @@
             padding: 2px 8px;
             border-radius: 4px;
         }
-        
-        /* Highlight specific technical terms */
+
+        .thumbnail {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 4px;
+            background: #000;
+            max-height: 100px;
+            /* Thumbnail size */
+            transition: transform 0.2s;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.5);
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
         code {
             background: rgba(110, 118, 129, 0.4);
             padding: 2px 4px;
@@ -238,192 +269,241 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <header>
-        <h1>Smart Market Pulse</h1>
-        <div class="subtitle">PROJECT EVOLUTION LOG // EXECUTION TRACE</div>
-    </header>
+    <div class="container">
+        <header>
+            <h1>Smart Market Pulse</h1>
+            <div class="subtitle">PROJECT EVOLUTION LOG // EXECUTION TRACE</div>
+        </header>
 
-    <div class="timeline">
-        
-        <!-- PHASE 1 -->
-        <div class="phase-card">
-            <div class="phase-marker">01</div>
-            <div class="phase-header">
-                <div class="phase-title">Inception & Setup</div>
-                <div class="phase-time">T+00 to T+15</div>
-            </div>
-            <div class="execution-split">
-                <div class="user-col">
-                    <div class="column-header">User Intent</div>
-                    <div class="content-box">
-                        <p class="prompt-quote">"Build a basic stock manipulation system... focus on 'Magnificent 7' & DuckDB."</p>
+        <div class="timeline">
+
+            <!-- PHASE 1: INCEPTION -->
+            <div class="phase-card">
+                <div class="phase-marker">01</div>
+                <div class="phase-header">
+                    <div class="phase-title">Inception</div>
+                    <div class="phase-time">T+00 to T+05</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Build a basic stock manipulation system... focus on 'Magnificent
+                                7'."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Scope Defined:</strong> Identified targettickers (AAPL, MSFT, etc.).</li>
+                                <li><strong>Storage Decision:</strong> Selected <code>DuckDB</code> for local analytical
+                                    speed.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <div class="agent-col">
-                    <div class="column-header">Agent Execution (Behind the Scenes)</div>
-                    <div class="content-box">
-                        <ul class="agent-actions">
-                            <li><strong>Environment Check:</strong> Detected <code>Python 3.9</code> mismatch vs TimesFM (needs 3.10+).</li>
-                            <li><strong>Autonomous Upgrade:</strong> Installed <code>Python 3.11</code> via Homebrew.</li>
-                            <li><strong>Beads Logic:</strong> Corrected user's accidental installation of Python lib; installed correct CLI via npm.</li>
-                        </ul>
+            </div>
+
+            <!-- PHASE 2: RESEARCH -->
+            <div class="phase-card">
+                <div class="phase-marker">02</div>
+                <div class="phase-header">
+                    <div class="phase-title">Research & Design</div>
+                    <div class="phase-time">T+05 to T+20</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Research good time series databases... minimal visual aesthetic."
+                            </p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution (Behind the Scenes)</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Google Search:</strong> Investigated Time Series DB options. Concluded
+                                    DuckDB + Arrow was sufficient for this scale.</li>
+                                <li><strong>Model Research:</strong> Compared Prophet (Additive) vs TimesFM
+                                    (Transformer).</li>
+                                <li><strong>Visual Design:</strong> Interpreted "Minimal Visual Aesthetic" (NOT NanoDB
+                                    aesthetic) as high-contrast, black-and-white technical schematics. Used
+                                    <code>generate_image</code> to create architecture diagrams.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables (Click to View)</div>
+                    <div class="deliverable-items">
+                        <img src="market_pulse_architecture.png" alt="Architecture Diagram" class="thumbnail">
+                        <span class="artifact-tag">model_theory.md</span>
                     </div>
                 </div>
             </div>
-            <div class="deliverable-section">
-                <div class="deliverable-label">Deliverables</div>
-                <div class="deliverable-items">
-                    <span class="artifact-tag">Environment Ready</span>
-                    <span class="artifact-tag">ingest_data.py</span>
+
+            <!-- PHASE 3: SETUP -->
+            <div class="phase-card">
+                <div class="phase-marker">03</div>
+                <div class="phase-header">
+                    <div class="phase-title">Environment Setup</div>
+                    <div class="phase-time">T+20 to T+30</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Set up the environment... summarize beads tasks."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Environment Audit:</strong> Detected <code>Python 3.9</code> via
+                                    <code>python --version</code>.</li>
+                                <li><strong>Conflict Check:</strong> Realized <code>TimesFM</code> (Google) mandates
+                                    <code>Python 3.10+</code>.</li>
+                                <li><strong>Auto-Upgrade:</strong> Executed Homebrew upgrade to <code>Python 3.11</code>
+                                    to unblock future AI tasks.</li>
+                                <li><strong>Beads Setup:</strong> Configured Task Tracker (Go CLI) via npm to manage
+                                    workflow.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables</div>
+                    <div class="deliverable-items">
+                        <span class="artifact-tag">Python 3.11 Env</span>
+                        <span class="artifact-tag">Beads Configured</span>
+                    </div>
                 </div>
             </div>
+
+
+            <!-- PHASE 4: IMPLEMENTATION -->
+            <div class="phase-card">
+                <div class="phase-marker">04</div>
+                <div class="phase-header">
+                    <div class="phase-title">Implementation ("The Proxy")</div>
+                    <div class="phase-time">T+30 to T+50</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Start implementation... analyze data."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Dependency Clash:</strong> Found blocking conflict: TimesFM needed
+                                    <code>pandas >= 2.0</code>, existing code needed < 2.0.</li>
+                                <li><strong>Beads Prioritization:</strong> Mapped dependencies (Foundation -> Ingestion
+                                    -> Analysis). Recognized "Analysis" was blocked.</li>
+                                <li><strong>Strategic Pivot:</strong> Created <strong>NeuralProphet</strong> (Proxy AI)
+                                    to deliver results *now* while solving the TimesFM environment issue.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables</div>
+                    <div class="deliverable-items">
+                        <span class="artifact-tag">run_prophet.py</span>
+                        <span class="artifact-tag">run_timesfm.py (Proxy)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5: THE PIVOT -->
+            <div class="phase-card">
+                <div class="phase-marker">05</div>
+                <div class="phase-header">
+                    <div class="phase-title">The Real AI Pivot</div>
+                    <div class="phase-time">T+50 to T+65</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Why didn't Real TimesFM work? Add it to the mix."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution (The Hunt)</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Deep Dive:</strong> Re-upgraded pandas to >= 2.0. Fixed API v1.0 `hparams`
+                                    breakage.</li>
+                                <li><strong>Checkpoint Mystery:</strong> Default HuggingFace repo only had JAX weights
+                                    (useless for PyTorch).</li>
+                                <li><strong>The Fix:</strong> Used automated search tools to find the hidden branch
+                                    `google/timesfm-1.0-200m-pytorch`. Downloaded 800MB weights.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables</div>
+                    <div class="deliverable-items">
+                        <span class="artifact-tag">run_real_timesfm.py</span>
+                        <span class="artifact-tag">Correct Checkpoint</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6: LANDING -->
+            <div class="phase-card">
+                <div class="phase-marker">06</div>
+                <div class="phase-header">
+                    <div class="phase-title">Landing the Plane</div>
+                    <div class="phase-time">T+65 to End</div>
+                </div>
+                <div class="execution-split">
+                    <div class="user-col">
+                        <div class="column-header">User Intent</div>
+                        <div class="content-box">
+                            <p class="prompt-quote">"Show me the comparison... land the plane."</p>
+                        </div>
+                    </div>
+                    <div class="agent-col">
+                        <div class="column-header">Agent Execution</div>
+                        <div class="content-box">
+                            <ul class="agent-actions">
+                                <li><strong>Backtesting Logic:</strong> Realized Zero-Shot cannot predict past without
+                                    truncation. Implemented 128-day lookback mask.</li>
+                                <li><strong>Final Analysis:</strong> Proved <strong>Training (Proxy)</strong> >
+                                    <strong>Zero-Shot (Real)</strong> for specific stock history.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="deliverable-section">
+                    <div class="deliverable-label">Deliverables (Proof)</div>
+                    <div class="deliverable-items">
+                        <img src="comparison_plot_3way.png" alt="Final Plot" class="thumbnail">
+                        <span class="artifact-tag">walkthrough.md</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <!-- PHASE 2 -->
-        <div class="phase-card">
-            <div class="phase-marker">02</div>
-            <div class="phase-header">
-                <div class="phase-title">Research & "Nano" Design</div>
-                <div class="phase-time">T+15 to T+40</div>
-            </div>
-            <div class="execution-split">
-                <div class="user-col">
-                    <div class="column-header">User Intent</div>
-                    <div class="content-box">
-                        <p class="prompt-quote">"Use a minimal 'Nano' aesthetic... draw the math... give me technical details."</p>
-                    </div>
-                </div>
-                <div class="agent-col">
-                    <div class="column-header">Agent Execution</div>
-                    <div class="content-box">
-                        <ul class="agent-actions">
-                            <li><strong>Context Integration:</strong> Analyzed "NanoDB" reference; generated High Contrast / Black & White Technical Schematics.</li>
-                            <li><strong>Research:</strong> Synthesized math for Additive Models vs Attention Mechanisms.</li>
-                            <li><strong>Architecture:</strong> Mapped data flow (Ingestion -> Analysis -> Viz).</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="deliverable-section">
-                <div class="deliverable-label">Deliverables</div>
-                <div class="deliverable-items">
-                    <span class="artifact-tag">market_pulse_architecture.png</span>
-                    <span class="artifact-tag">model_theory.md</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- PHASE 3 -->
-        <div class="phase-card">
-            <div class="phase-marker">03</div>
-            <div class="phase-header">
-                <div class="phase-title">Implementation ("The Proxy")</div>
-                <div class="phase-time">T+40 to T+55</div>
-            </div>
-            <div class="execution-split">
-                <div class="user-col">
-                    <div class="column-header">User Intent</div>
-                    <div class="content-box">
-                        <p class="prompt-quote">"Start implementation... summarize beads tasks... analyze data."</p>
-                    </div>
-                </div>
-                <div class="agent-col">
-                    <div class="column-header">Agent Execution</div>
-                    <div class="content-box">
-                        <ul class="agent-actions">
-                            <li><strong>Dependency Search:</strong> Found blocking conflict: Google TimesFM requires <code>pandas >= 2.0</code>, existing code required < 2.0.</li>
-                            <li><strong>Strategic Pivot:</strong> Chose <strong>NeuralProphet</strong> (Proxy AI) to unblock progress without breaking environment.</li>
-                            <li><strong>Prioritization:</strong> Used Beads graph to order Foundation -> Ingestion -> Analysis tasks.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="deliverable-section">
-                <div class="deliverable-label">Deliverables</div>
-                <div class="deliverable-items">
-                    <span class="artifact-tag">run_prophet.py</span>
-                    <span class="artifact-tag">run_timesfm.py (Proxy)</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- PHASE 4 -->
-        <div class="phase-card">
-            <div class="phase-marker">04</div>
-            <div class="phase-header">
-                <div class="phase-title">The Pivot to Real AI</div>
-                <div class="phase-time">T+55 to T+70</div>
-            </div>
-            <div class="execution-split">
-                <div class="user-col">
-                    <div class="column-header">User Intent</div>
-                    <div class="content-box">
-                        <p class="prompt-quote">"Why didn't Real TimesFM work? Add it to the mix."</p>
-                    </div>
-                </div>
-                <div class="agent-col">
-                    <div class="column-header">Agent Execution</div>
-                    <div class="content-box">
-                        <ul class="agent-actions">
-                            <li><strong>Deep Research:</strong> Detected API v1.0 breakage. Used <code>dir()</code> introspection to find <code>TimesFmHparams</code>.</li>
-                            <li><strong>The Hunt:</strong> Encountered missing <code>torch_model.ckpt</code>. Used <code>huggingface_hub</code> to scan repo.</li>
-                            <li><strong>Discovery:</strong> Found hidden repo branch <code>google/timesfm-1.0-200m-pytorch</code>. Downloaded 800MB weights.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="deliverable-section">
-                <div class="deliverable-label">Deliverables</div>
-                <div class="deliverable-items">
-                    <span class="artifact-tag">run_real_timesfm.py</span>
-                    <span class="artifact-tag">Correct Checkpoint</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- PHASE 5 -->
-        <div class="phase-card">
-            <div class="phase-marker">05</div>
-            <div class="phase-header">
-                <div class="phase-title">Landing the Plane</div>
-                <div class="phase-time">T+70 to End</div>
-            </div>
-            <div class="execution-split">
-                <div class="user-col">
-                    <div class="column-header">User Intent</div>
-                    <div class="content-box">
-                        <p class="prompt-quote">"Show me the comparison... land the plane."</p>
-                    </div>
-                </div>
-                <div class="agent-col">
-                    <div class="column-header">Agent Execution</div>
-                    <div class="content-box">
-                        <ul class="agent-actions">
-                            <li><strong>Logic Check:</strong> Realized Zero-Shot model was predicting future (no ground truth).</li>
-                            <li><strong>Correction:</strong> Implemented "Backtest Mode" (truncated input by 128 days) to force prediction of "known past".</li>
-                            <li><strong>Final Scoring:</strong> Proved <strong>Training (7-0)</strong> beats <strong>Zero-Shot</strong>.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="deliverable-section">
-                <div class="deliverable-label">Deliverables</div>
-                <div class="deliverable-items">
-                    <span class="artifact-tag">comparison_plot_3way.png</span>
-                    <span class="artifact-tag">walkthrough.md</span>
-                </div>
-            </div>
-        </div>
-
+        <footer
+            style="text-align: center; color: var(--text-secondary); margin-top: 60px; font-size: 0.8rem; font-family: var(--mono-font);">
+            GENERATED BY ANTIGRAVITY // SMART MARKET PULSE MISSION
+        </footer>
     </div>
 
-    <footer style="text-align: center; color: var(--text-secondary); margin-top: 60px; font-size: 0.8rem; font-family: var(--mono-font);">
-        GENERATED BY ANTIGRAVITY // SMART MARKET PULSE MISSION
-    </footer>
-</div>
-
 </body>
+
 </html>
