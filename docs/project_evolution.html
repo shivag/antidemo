@@ -211,36 +211,72 @@
         }
 
         /* Beads Graph */
-        .beads-graph {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-            padding: 10px;
+        .beads-container {
+            margin-top: 15px;
+            padding: 12px;
             background: rgba(48, 54, 61, 0.3);
             border-radius: 6px;
             border: 1px dashed var(--border-color);
         }
 
-        .beads-node {
+        .beads-context-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .beads-context-header {
             font-family: var(--mono-font);
-            font-size: 0.75rem;
-            padding: 4px 8px;
-            border-radius: 4px;
-            background: var(--card-bg);
-            border: 1px solid var(--text-secondary);
+            color: var(--accent-agent);
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .beads-context-list {
+            margin: 0;
+            padding-left: 14px;
             color: var(--text-secondary);
         }
 
-        .beads-node.active {
-            border-color: var(--accent-agent);
-            color: var(--accent-agent);
-            font-weight: bold;
+        .beads-graph {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .beads-node {
+            font-family: var(--mono-font);
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--text-secondary);
+            color: var(--text-primary);
+            width: 30%;
+        }
+
+        .beads-subgoals {
+            margin-top: 6px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 4px;
+        }
+
+        .beads-subgoals ul {
+            margin: 0;
+            padding-left: 14px;
         }
 
         .beads-arrow {
             color: var(--text-secondary);
-            font-size: 0.8rem;
+            font-size: 1.2rem;
+            align-self: center;
         }
 
 
@@ -389,9 +425,9 @@
                         <div class="column-header">Agent Execution</div>
                         <div class="content-box">
                             <ul class="agent-actions">
-                                <li><strong>Scope Defined:</strong> Defined targets (AAPL, MSFT) and scope.</li>
-                                <li><strong>Storage Decision:</strong> Selected <code>DuckDB</code>
-                                    (analytical/columnar) over SQLite for time-series speed.</li>
+                                <li><strong>Scope Defined:</strong> Defined targets (AAPL, MSFT).</li>
+                                <li><strong>Evaluation:</strong> Decided on MAE (Mean Absolute Error) as success metric.
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -419,7 +455,8 @@
                         <div class="content-box">
                             <ul class="agent-actions">
                                 <li><strong>Step 1 (DB Research):</strong> Investigated Time Series DB options. Matrix:
-                                    DuckDB vs InfluxDB vs Timescale. Chose DuckDB for simplicity (single file).</li>
+                                    DuckDB vs InfluxDB vs Timescale. Chose <strong>DuckDB</strong> for single-file
+                                    simplicity and columnar speed.</li>
                                 <li><strong>Step 2 (Model Research):</strong> Investigated mathematical core. Prophet
                                     (Additive Regression) vs TimesFM (Transformer/Attention).</li>
                                 <li><strong>Step 3 (Visuals):</strong> Translated research into "Nano Banana" visuals
@@ -457,7 +494,7 @@
                         <div class="column-header">User Intent</div>
                         <div class="content-box">
                             <p class="prompt-quote">"Set up the environment... summarize beads tasks."</p>
-                            <p class="prompt-quote">"Lay out the actual beads dependency graph."</p>
+                            <p class="prompt-quote">"Lay out the actual beads dependency graph with context."</p>
                         </div>
                     </div>
                     <div class="agent-col">
@@ -469,17 +506,53 @@
                                 <li><strong>Auto-Upgrade:</strong> Executed Homebrew upgrade to
                                     <code>Python 3.11</code>.</li>
                                 <li><strong>Beads Setup:</strong> Configured Task Tracker (Go CLI).</li>
-                                <li><strong>Dependency Graph Created:</strong> See below.</li>
                             </ul>
 
-                            <div class="column-header" style="margin-top: 15px; color: var(--text-secondary);">Beads
-                                Dependency Graph (Planned)</div>
-                            <div class="beads-graph">
-                                <span class="beads-node active">Foundation</span>
-                                <span class="beads-arrow">→</span>
-                                <span class="beads-node">Ingestion</span>
-                                <span class="beads-arrow">→</span>
-                                <span class="beads-node">Analysis</span>
+                            <div class="beads-container">
+                                <div class="beads-context-grid">
+                                    <div>
+                                        <div class="beads-context-header">Context Metadata Stored</div>
+                                        <ul class="beads-context-list">
+                                            <li><strong>Env:</strong> <code>CWD</code>, <code>PATH</code>,
+                                                <code>SHELL</code></li>
+                                            <li><strong>State:</strong> <code>Status</code> (Running/Done),
+                                                <code>ExitCode</code></li>
+                                            <li><strong>Logs:</strong> <code>Stdout/Stderr</code> (Streamed)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="beads-graph">
+                                    <div class="beads-node">
+                                        <strong>Foundation</strong>
+                                        <div class="beads-subgoals">
+                                            <ul>
+                                                <li>Check Python</li>
+                                                <li>Install Libs</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <span class="beads-arrow">→</span>
+                                    <div class="beads-node">
+                                        <strong>Ingestion</strong>
+                                        <div class="beads-subgoals">
+                                            <ul>
+                                                <li>Fetch (yfinance)</li>
+                                                <li>Enforce Schema</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <span class="beads-arrow">→</span>
+                                    <div class="beads-node">
+                                        <strong>Analysis</strong>
+                                        <div class="beads-subgoals">
+                                            <ul>
+                                                <li>Fit Prophet</li>
+                                                <li>Run Inference</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -488,7 +561,7 @@
                     <div class="deliverable-label">Deliverables</div>
                     <div class="deliverable-items">
                         <span class="artifact-tag">Python 3.11 Env</span>
-                        <span class="artifact-tag">task.md</span>
+                        <span class="artifact-tag">task.md (Dependency Graph)</span>
                     </div>
                 </div>
             </div>
