@@ -37,7 +37,6 @@
 
         .container {
             max-width: 1000px;
-            /* Wider for bigger images */
             margin: 0 auto;
         }
 
@@ -186,7 +185,7 @@
             font-style: italic;
             border-left: 3px solid var(--accent-user);
             padding-left: 12px;
-            margin: 0;
+            margin-bottom: 10px;
             color: var(--text-secondary);
         }
 
@@ -210,6 +209,40 @@
             font-family: var(--mono-font);
             font-weight: bold;
         }
+
+        /* Beads Graph */
+        .beads-graph {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(48, 54, 61, 0.3);
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .beads-node {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--text-secondary);
+            color: var(--text-secondary);
+        }
+
+        .beads-node.active {
+            border-color: var(--accent-agent);
+            color: var(--accent-agent);
+            font-weight: bold;
+        }
+
+        .beads-arrow {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
 
         .deliverable-section {
             margin-top: 20px;
@@ -246,7 +279,6 @@
             align-self: flex-start;
         }
 
-        /* Large Image Layout */
         .visual-block {
             display: flex;
             flex-direction: column;
@@ -269,7 +301,6 @@
             width: 100%;
             height: auto;
             max-height: 250px;
-            /* Much larger default view */
             object-fit: contain;
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: zoom-in;
@@ -277,7 +308,6 @@
 
         .thumbnail:hover {
             transform: scale(1.05);
-            /* Subtle zoom on hover */
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
             z-index: 10;
         }
@@ -377,23 +407,23 @@
                 </div>
                 <div class="execution-split">
                     <div class="user-col">
-                        <div class="column-header">User Intent</div>
+                        <div class="column-header">User Intent (Split Task)</div>
                         <div class="content-box">
-                            <p class="prompt-quote">"Research databases... minimal visual aesthetic... draw the math."
-                            </p>
+                            <p class="prompt-quote">1. "Research databases (TimesFM vs others)..."</p>
+                            <p class="prompt-quote">2. "Research prediction partners (Prophet vs Foundation)..."</p>
+                            <p class="prompt-quote">3. "Minimal visual aesthetic... draw the math."</p>
                         </div>
                     </div>
                     <div class="agent-col">
                         <div class="column-header">Agent Execution (Behind the Scenes)</div>
                         <div class="content-box">
                             <ul class="agent-actions">
-                                <li><strong>Google Search (Time Series DBs):</strong> Researched trade-offs. Matrix:
+                                <li><strong>Step 1 (DB Research):</strong> Investigated Time Series DB options. Matrix:
                                     DuckDB vs InfluxDB vs Timescale. Chose DuckDB for simplicity (single file).</li>
-                                <li><strong>Model Research:</strong> Investigated mathematical core. Prophet (Additive
-                                    Regression) vs TimesFM (Transformer/Attention).</li>
-                                <li><strong>"Nano Banana" Visuals:</strong> Translated "Minimal Aesthetic" into
-                                    <code>generate_image</code> prompts for High-Contrast Black & White Technical
-                                    Schematics.</li>
+                                <li><strong>Step 2 (Model Research):</strong> Investigated mathematical core. Prophet
+                                    (Additive Regression) vs TimesFM (Transformer/Attention).</li>
+                                <li><strong>Step 3 (Visuals):</strong> Translated research into "Nano Banana" visuals
+                                    (High-Contrast, Technical Schematics).</li>
                             </ul>
                         </div>
                     </div>
@@ -427,20 +457,30 @@
                         <div class="column-header">User Intent</div>
                         <div class="content-box">
                             <p class="prompt-quote">"Set up the environment... summarize beads tasks."</p>
+                            <p class="prompt-quote">"Lay out the actual beads dependency graph."</p>
                         </div>
                     </div>
                     <div class="agent-col">
                         <div class="column-header">Agent Execution</div>
                         <div class="content-box">
                             <ul class="agent-actions">
-                                <li><strong>Environment Audit:</strong> Detected <code>Python 3.9</code> via
-                                    <code>python --version</code>.</li>
-                                <li><strong>Conflict Check:</strong> Realized <code>TimesFM</code> (Phase 2 choice)
-                                    mandates <code>Python 3.10+</code>.</li>
-                                <li><strong>Auto-Upgrade:</strong> Executed Homebrew upgrade to <code>Python 3.11</code>
-                                    to unblock future AI tasks.</li>
-                                <li><strong>Beads Setup:</strong> Installed correct Task Tracker (Go CLI).</li>
+                                <li><strong>Environment Audit:</strong> Detected <code>Python 3.9</code> (too old for
+                                    TimesFM).</li>
+                                <li><strong>Auto-Upgrade:</strong> Executed Homebrew upgrade to
+                                    <code>Python 3.11</code>.</li>
+                                <li><strong>Beads Setup:</strong> Configured Task Tracker (Go CLI).</li>
+                                <li><strong>Dependency Graph Created:</strong> See below.</li>
                             </ul>
+
+                            <div class="column-header" style="margin-top: 15px; color: var(--text-secondary);">Beads
+                                Dependency Graph (Planned)</div>
+                            <div class="beads-graph">
+                                <span class="beads-node active">Foundation</span>
+                                <span class="beads-arrow">→</span>
+                                <span class="beads-node">Ingestion</span>
+                                <span class="beads-arrow">→</span>
+                                <span class="beads-node">Analysis</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -448,7 +488,7 @@
                     <div class="deliverable-label">Deliverables</div>
                     <div class="deliverable-items">
                         <span class="artifact-tag">Python 3.11 Env</span>
-                        <span class="artifact-tag">Beads Configured</span>
+                        <span class="artifact-tag">task.md</span>
                     </div>
                 </div>
             </div>
