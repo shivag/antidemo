@@ -58,20 +58,8 @@ This document chronicles the step-by-step evolution of our project, from the ini
     *   **Proxy (NeuralProphet):** **Winner (7-0).** Because it fine-tuned on the specific stock history.
     *   **Real TimesFM:** Lost (Zero-Shot). It struggled to predict 2026 prices using a 2023-era brain without fine-tuning.
 
-## Timeline Summary
-Below is the visual journey of our project, showing the key phases and the "Pivot" point to Real AI.
+## Visual Project Evolution (Prompts vs Execution)
 
-![Project Timeline](/Users/shiva/.gemini/antigravity/brain/e7249b0b-9072-4ae7-a69c-2992f7a97ce4/project_timeline.png)
+Below is the detailed technical schematic of how the project evolved from Phase 1 to Phase 5.
 
-| Time | Activity | Key Event / Search |
-| :--- | :--- | :--- |
-| **T+00** | Initial Request | Scope Defined (Stocks, DuckDB) |
-| **T+05** | Env Check | **Python 3.9 -> 3.11 Upgrade** |
-| **T+15** | Visuals | Generated "Minimalist BW" Schematics |
-| **T+40** | Proxy Implementation | **NeuralProphet** chosen for stability |
-| **T+50** | First Results | Proxy beats Prophet (2-Way) |
-| **T+55** | **User Pivot** | "Add Real TimesFM" |
-| **T+60** | **The Hunt** | Searching HuggingFace for missing `ckpt` |
-| **T+65** | **The Fix** | Found `google/timesfm-1.0-200m-pytorch` |
-| **T+68** | Execution | 3-Way Battle (Backtest Mode) |
-| **T+70** | Completion | Docs, Plots, Code committed |
+![Project Evolution Schematic](/Users/shiva/.gemini/antigravity/brain/e7249b0b-9072-4ae7-a69c-2992f7a97ce4/project_evolution_v2.png)
