@@ -36,7 +36,8 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
+            /* Wider for bigger images */
             margin: 0 auto;
         }
 
@@ -215,9 +216,8 @@
             padding-top: 15px;
             border-top: 1px dashed var(--border-color);
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
             flex-direction: column;
+            gap: 12px;
         }
 
         .deliverable-label {
@@ -225,13 +225,14 @@
             font-size: 0.75rem;
             color: var(--accent-result);
             text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
         .deliverable-items {
             display: flex;
-            gap: 12px;
+            gap: 20px;
             flex-wrap: wrap;
-            align-items: center;
+            align-items: flex-start;
         }
 
         .artifact-tag {
@@ -240,24 +241,66 @@
             color: var(--accent-result);
             font-family: var(--mono-font);
             font-size: 0.75rem;
-            padding: 2px 8px;
+            padding: 4px 10px;
             border-radius: 4px;
+            align-self: flex-start;
+        }
+
+        /* Large Image Layout */
+        .visual-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 45%;
+        }
+
+        .visual-caption {
+            font-family: var(--mono-font);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
         }
 
         .thumbnail {
             border: 1px solid var(--border-color);
-            border-radius: 4px;
+            border-radius: 6px;
             padding: 4px;
             background: #000;
-            max-height: 100px;
-            /* Thumbnail size */
-            transition: transform 0.2s;
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            /* Much larger default view */
+            object-fit: contain;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: zoom-in;
         }
 
         .thumbnail:hover {
-            transform: scale(1.5);
+            transform: scale(1.05);
+            /* Subtle zoom on hover */
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
             z-index: 10;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Modal for Giant View */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 2px solid var(--text-secondary);
+            border-radius: 8px;
         }
 
         code {
@@ -271,6 +314,23 @@
 </head>
 
 <body>
+
+    <!-- Simple Lightbox Script -->
+    <script>
+        function openModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = "flex";
+            modalImg.src = src;
+        }
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+    </script>
+
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <img id="modalImage" src="">
+    </div>
 
     <div class="container">
         <header>
@@ -291,17 +351,17 @@
                     <div class="user-col">
                         <div class="column-header">User Intent</div>
                         <div class="content-box">
-                            <p class="prompt-quote">"Build a basic stock manipulation system... focus on 'Magnificent
-                                7'."</p>
+                            <p class="prompt-quote">"Build a basic stock implementation... focus on 'Magnificent 7'."
+                            </p>
                         </div>
                     </div>
                     <div class="agent-col">
                         <div class="column-header">Agent Execution</div>
                         <div class="content-box">
                             <ul class="agent-actions">
-                                <li><strong>Scope Defined:</strong> Identified targettickers (AAPL, MSFT, etc.).</li>
-                                <li><strong>Storage Decision:</strong> Selected <code>DuckDB</code> for local analytical
-                                    speed.</li>
+                                <li><strong>Scope Defined:</strong> Defined targets (AAPL, MSFT) and scope.</li>
+                                <li><strong>Storage Decision:</strong> Selected <code>DuckDB</code>
+                                    (analytical/columnar) over SQLite for time-series speed.</li>
                             </ul>
                         </div>
                     </div>
@@ -312,14 +372,14 @@
             <div class="phase-card">
                 <div class="phase-marker">02</div>
                 <div class="phase-header">
-                    <div class="phase-title">Research & Design</div>
+                    <div class="phase-title">Research & Design ("The Math")</div>
                     <div class="phase-time">T+05 to T+20</div>
                 </div>
                 <div class="execution-split">
                     <div class="user-col">
                         <div class="column-header">User Intent</div>
                         <div class="content-box">
-                            <p class="prompt-quote">"Research good time series databases... minimal visual aesthetic."
+                            <p class="prompt-quote">"Research databases... minimal visual aesthetic... draw the math."
                             </p>
                         </div>
                     </div>
@@ -327,22 +387,30 @@
                         <div class="column-header">Agent Execution (Behind the Scenes)</div>
                         <div class="content-box">
                             <ul class="agent-actions">
-                                <li><strong>Google Search:</strong> Investigated Time Series DB options. Concluded
-                                    DuckDB + Arrow was sufficient for this scale.</li>
-                                <li><strong>Model Research:</strong> Compared Prophet (Additive) vs TimesFM
-                                    (Transformer).</li>
-                                <li><strong>Visual Design:</strong> Interpreted "Minimal Visual Aesthetic" (NOT NanoDB
-                                    aesthetic) as high-contrast, black-and-white technical schematics. Used
-                                    <code>generate_image</code> to create architecture diagrams.</li>
+                                <li><strong>Google Search (Time Series DBs):</strong> Researched trade-offs. Matrix:
+                                    DuckDB vs InfluxDB vs Timescale. Chose DuckDB for simplicity (single file).</li>
+                                <li><strong>Model Research:</strong> Investigated mathematical core. Prophet (Additive
+                                    Regression) vs TimesFM (Transformer/Attention).</li>
+                                <li><strong>"Nano Banana" Visuals:</strong> Translated "Minimal Aesthetic" into
+                                    <code>generate_image</code> prompts for High-Contrast Black & White Technical
+                                    Schematics.</li>
                             </ul>
                         </div>
                     </div>
                 </div>
                 <div class="deliverable-section">
-                    <div class="deliverable-label">Deliverables (Click to View)</div>
+                    <div class="deliverable-label">Visual Outcomes (Click to Enlarge)</div>
                     <div class="deliverable-items">
-                        <img src="market_pulse_architecture.png" alt="Architecture Diagram" class="thumbnail">
-                        <span class="artifact-tag">model_theory.md</span>
+                        <div class="visual-block">
+                            <img src="model_logic_comparison.png" alt="Math Abstract Code" class="thumbnail"
+                                onclick="openModal(this.src)">
+                            <div class="visual-caption">Math Comparison</div>
+                        </div>
+                        <div class="visual-block">
+                            <img src="market_pulse_architecture.png" alt="Architecture Diagram" class="thumbnail"
+                                onclick="openModal(this.src)">
+                            <div class="visual-caption">System Specs</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -367,12 +435,11 @@
                             <ul class="agent-actions">
                                 <li><strong>Environment Audit:</strong> Detected <code>Python 3.9</code> via
                                     <code>python --version</code>.</li>
-                                <li><strong>Conflict Check:</strong> Realized <code>TimesFM</code> (Google) mandates
-                                    <code>Python 3.10+</code>.</li>
+                                <li><strong>Conflict Check:</strong> Realized <code>TimesFM</code> (Phase 2 choice)
+                                    mandates <code>Python 3.10+</code>.</li>
                                 <li><strong>Auto-Upgrade:</strong> Executed Homebrew upgrade to <code>Python 3.11</code>
                                     to unblock future AI tasks.</li>
-                                <li><strong>Beads Setup:</strong> Configured Task Tracker (Go CLI) via npm to manage
-                                    workflow.</li>
+                                <li><strong>Beads Setup:</strong> Installed correct Task Tracker (Go CLI).</li>
                             </ul>
                         </div>
                     </div>
@@ -405,12 +472,12 @@
                         <div class="column-header">Agent Execution</div>
                         <div class="content-box">
                             <ul class="agent-actions">
-                                <li><strong>Dependency Clash:</strong> Found blocking conflict: TimesFM needed
+                                <li><strong>Dependency Clash:</strong> Blocking conflict: TimesFM needed
                                     <code>pandas >= 2.0</code>, existing code needed < 2.0.</li>
-                                <li><strong>Beads Prioritization:</strong> Mapped dependencies (Foundation -> Ingestion
-                                    -> Analysis). Recognized "Analysis" was blocked.</li>
+                                <li><strong>Prioritization:</strong> Mapped dependencies (Foundation -> Ingestion ->
+                                    Analysis). "Analysis" was blocked.</li>
                                 <li><strong>Strategic Pivot:</strong> Created <strong>NeuralProphet</strong> (Proxy AI)
-                                    to deliver results *now* while solving the TimesFM environment issue.</li>
+                                    to deliver results *now* while solving environment issues.</li>
                             </ul>
                         </div>
                     </div>
@@ -444,9 +511,9 @@
                             <ul class="agent-actions">
                                 <li><strong>Deep Dive:</strong> Re-upgraded pandas to >= 2.0. Fixed API v1.0 `hparams`
                                     breakage.</li>
-                                <li><strong>Checkpoint Mystery:</strong> Default HuggingFace repo only had JAX weights
-                                    (useless for PyTorch).</li>
-                                <li><strong>The Fix:</strong> Used automated search tools to find the hidden branch
+                                <li><strong>Checkpoint Mystery:</strong> Default HuggingFace repo only had JAX weights.
+                                </li>
+                                <li><strong>The Fix:</strong> Used automated search tools to find hidden branch
                                     `google/timesfm-1.0-200m-pytorch`. Downloaded 800MB weights.</li>
                             </ul>
                         </div>
@@ -488,10 +555,12 @@
                     </div>
                 </div>
                 <div class="deliverable-section">
-                    <div class="deliverable-label">Deliverables (Proof)</div>
+                    <div class="deliverable-label">Proof of Concept (Click to Enlarge)</div>
                     <div class="deliverable-items">
-                        <img src="comparison_plot_3way.png" alt="Final Plot" class="thumbnail">
-                        <span class="artifact-tag">walkthrough.md</span>
+                        <div class="visual-block" style="max-width: 100%;">
+                            <img src="comparison_plot_3way.png" alt="Final Plot" class="thumbnail"
+                                onclick="openModal(this.src)">
+                        </div>
                     </div>
                 </div>
             </div>
